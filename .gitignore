@@ -1,0 +1,37 @@
+### Target (Maven Build-Verzeichnisse in allen Projekten) ###
+**/target/
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+### IntelliJ IDEA (für alle Projekte) ###
+**/.idea/
+*.iml
+*.iws
+**/out/
+
+### Eclipse (falls mal genutzt) ###
+**/.apt_generated/
+**/.classpath
+**/.factorypath
+**/.project
+**/.settings/
+**/.springBeans
+**/.sts4-cache/
+
+### NetBeans (falls mal genutzt) ###
+**/nbproject/private/
+**/nbbuild/
+**/dist/
+**/nbdist/
+**/.nb-gradle/
+**/build/
+
+### VS Code (falls mal genutzt) ###
+**/.vscode/
+
+### Betriebssystem-Dateien ###
+.DS_Store
+Thumbs.db
