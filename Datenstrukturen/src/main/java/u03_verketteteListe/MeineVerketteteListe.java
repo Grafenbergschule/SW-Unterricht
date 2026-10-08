@@ -6,39 +6,65 @@ public class MeineVerketteteListe implements VerketteListe
     private Element head;
     private Element tail;
 
-    public void init()
+    public MeineVerketteteListe()
     {
-        Element head = new Element();
-        head.setNext(null);
-        tail = null;
-        tail.setNext(null);
+        this.head = null;
+        this.tail = null;
     }
 
     public void insertFirst(String value)
     {
         Element el = new Element(value);
-        el.setNext(head.getNext());
-        head.setNext(el);
+        if (isEmpty() == true)
+        {
+            head = el;
+            tail = el;
+        }
+        else
+        {
+            el.setNext(head.getNext());
+            head.setNext(el);
+        }
+        size++;
     }
 
     public void insertLast(String value)
     {
         Element el = new Element(value);
-        tail.setNext(el);
-        tail = el;
-        tail.setNext(null);
+        if (isEmpty() == true)
+        {
+            head = el;
+            tail = el;
+        }
+        else
+        {
+            el.setNext(null);
+            tail.setNext(el);
+            tail = el;
+        }
+        size++;
     }
 
     public void insertAt(String value, int i)
     {
         Element el = new Element(value);
-        Element insertAfterEl = head;
-        for (int j=0; j<i; j++)
+        if (isEmpty() == true)
         {
-            insertAfterEl=insertAfterEl.getNext();
+            head = el;
+            tail = el;
         }
-        el.setNext(insertAfterEl.getNext());
-        insertAfterEl.setNext(el);
+        else
+        {
+            Element insertAfterEl = head;
+            for (int j=0; j<i; j++)
+            {
+                insertAfterEl=insertAfterEl.getNext();
+            }
+            el.setNext(insertAfterEl.getNext());
+            insertAfterEl.setNext(el);
+        }
+        size++;
+
     }
 
     public String getFirst()
@@ -55,6 +81,7 @@ public class MeineVerketteteListe implements VerketteListe
     {
         head.getNext().setNext(null);
         head.setNext(head.getNext().getNext());
+        size--;
     }
 
     public void removeLast()
@@ -66,6 +93,7 @@ public class MeineVerketteteListe implements VerketteListe
         }
         removeAfterEl.setNext(null);
         tail = removeAfterEl;
+        size--;
     }
 
     public int Size()
@@ -78,12 +106,13 @@ public class MeineVerketteteListe implements VerketteListe
             el = el.getNext();
             size++;
         }
-        return size;
+        this.size = size;
+        return this.size;
     }
 
     public boolean isEmpty()
     {
-        if (head.getNext() == null)
+        if (head == null)
         {
             return true;
         }
@@ -95,12 +124,12 @@ public class MeineVerketteteListe implements VerketteListe
 
     public String toString()
     {
-        Element el = new Element(); 
+        Element el = head;
         String output = "";
-        for (int i=0; i<Size(); i++)
+        while (el != null)
         {
-            el = el.getNext(); 
-            output = output + "\n" + el.getValue(); 
+            output = output + "\n" + el.getValue();
+            el = el.getNext();
         }
         return output;
     }

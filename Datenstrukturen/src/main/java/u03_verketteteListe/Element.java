@@ -8,6 +8,7 @@ public class Element
     public Element(String value)
     {
         this.value = value;
+        this.next = null;
     }
 
     public Element()
